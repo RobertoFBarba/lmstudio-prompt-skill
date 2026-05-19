@@ -21,18 +21,17 @@ Always use `qwen/qwen3.6-35b-a3b` — multimodal, handles both text-only and ima
 ## Workflow
 
 ### Step 1 — Identify the right preset
-Select the most appropriate preset based on the user's request.
-**Versioning rule**: when multiple versions exist (v3, v4, v5...), always use the highest version number automatically.
+Read the available presets in real-time from disk:
 
-Available presets (grouped):
-- **Flux image**: Flux 2 Dev, Flux 1 Dev Qwen3 vl 30B, Flux Kontext Qwen3 vl 30B, Flux1 Canny v5, Flux1 Canny v5 for maps, Flux2 dev v5, FluxDevUsoRefImage Controlnet, FluxDevUsoRefernceImageGen, Z Image Turbo v5
-- **Video Wan**: Wan2 2 v4, Wan2 2 Qwen3 vl 30b, Wan2 1 Vace flf2V qwen3 vl 30b, Wan2 2 v4 with clarification
-- **Video Kling**: Kling, Kling O1, Kling3 0 v4
-- **Video LTX**: LTX2 3 v6, LTX 2 3 v4 with clarification
-- **Video otros**: Capybara v5, CapybaraVideoEdit v5, Humo Qwen3 vl 30b, Seedance2 0 V1, HeartMula
-- **Imagen otros**: Qwen Image 2512 v5, QwenImageEdit2511 StyleTransfer v5, XL
-- **Audio**: ACE Step 1 5
-- **Escritura**: Scriptwriting Expert, NotebookLM Infographic, NotebookLMslidesPrompter, Helios Supervisor and TD
+```python
+import os
+presets_dir = "C:/Users/rober/.lmstudio/config-presets"
+presets = [f.replace(".preset.json", "") for f in os.listdir(presets_dir) if f.endswith(".preset.json")]
+print(presets)
+```
+
+Select the most appropriate preset based on the user's request and the current list.
+**Versioning rule**: when multiple versions exist (v3, v4, v5...), always use the highest version number automatically.
 
 ### Step 2 — Confirm preset
 Before executing, show the selected preset to the user and wait for confirmation:
