@@ -33,10 +33,8 @@ print(presets)
 Select the most appropriate preset based on the user's request and the current list.
 **Versioning rule**: when multiple versions exist (v3, v4, v5...), always use the highest version number automatically.
 
-### Step 2 — Confirm preset
-Before executing, show the selected preset to the user and wait for confirmation:
-> "Preset seleccionado: **[nombre]**. ¿Continuamos?"
-Only proceed after explicit confirmation.
+### Step 2 — Name the preset
+Say which preset you selected in one line ("Preset: **[nombre]**") and continue, without waiting for confirmation.
 
 ### Step 3 — Call LM Studio API
 
